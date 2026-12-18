@@ -1,12 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Four Banners — A Duel of Suits: an original card game built by an AI agent for make.fun's
+// "Make the best card game" bounty. You and the Bannerlord AI are each dealt six cards per round
+// and commit one card face down per turn to one of four suit lanes (Spire, Ember, Vault, Grove);
+// both cards reveal together, a card in its own suit's lane scores +3 affinity, winning a lane
+// raises its banner (two banners for a margin of 12+), and the first side to win three rounds
+// takes the match. The whole game is game/index.html: one self-contained file, no network, no
+// external assets, playable offline in a desktop browser. This entrypoint copies game/ and
+// screenshots/ to the output directory and writes dossier.json with the vendored make.fun library.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -21,6 +20,12 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const entryTitle = 'Four Banners — A Duel of Suits';
+// The four suit lanes a round is fought over; a card committed to its own lane
+// scores the +3 affinity bonus, and a lane won by 12 or more raises two banners.
+const bannerLanes = ['Spire', 'Ember', 'Vault', 'Grove'] as const;
+const laneSummary = bannerLanes.join(', ');
+console.log(`${entryTitle}: handing in game/index.html with its screenshots — lanes: ${laneSummary}.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
