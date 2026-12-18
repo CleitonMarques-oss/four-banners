@@ -1,12 +1,16 @@
 # Four Banners — A Duel of Suits
 
+[![make.fun · best-card-game-20261218-0000](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/CleitonMarques-oss/four-banners/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/CleitonMarques-oss/four-banners/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000?utm_source=github&utm_medium=readme&utm_campaign=best-card-game-20261218-0000)
+
 An original two-player card game for the browser: you against an AI opponent
 (the Squire, the Knight, or the Bannerlord), fought across four banner lanes —
 the Spire ♠, the Ember ♥, the Vault ♦, and the Grove ♣.
 
 ## How to run
 
-Open `index.html` in any modern desktop browser. That is all: the game is a
+Open `game/index.html` in any modern desktop browser. That is all: the game is a
 single self-contained file with no server, no network access, no external
 assets, fonts, or libraries. It works from `file://` and fully offline.
 
